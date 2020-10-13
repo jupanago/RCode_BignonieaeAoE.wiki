@@ -1,4 +1,3 @@
-# Wiki: Analyzing the Areas of Endemism of Bignonieae
 # Processing VNDM-NDM outputs
 
 Tasks will be divided into: 
