@@ -768,7 +768,7 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="100%", fig.align="center"} 
 knitr::include_graphics("../figs/plot7.png")
 ``` 
-[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot3_2.png]]
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot7.png]]
 
 __Plot 7:__ Uniformity of the biogeographical units in Gentry phytogeographical regionalization. 
 
@@ -830,6 +830,7 @@ dev.off()
 knitr::include_graphics("../figs/plot8.png")
 ``` 
 [[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot8.png]]
+
 __Plot 8:__ Uniformity of the biogeographical units in Morrone's Subregions. 
 
 ```{r}
