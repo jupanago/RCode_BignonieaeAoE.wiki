@@ -3,7 +3,7 @@
 Several functions were written to analyze the outputs of NDM/VNDM and can be seen in detail in the source files below.
 
 ```
-# 1. Loading functions to explore the VNDM-NDM results and R libraries ####
+# 1. Loading functions to explore the NDM/VNDM results and R libraries ####
 
 source("./R/NDM_inputfiles.R")
 source("./R/NDM_intoR.R")
