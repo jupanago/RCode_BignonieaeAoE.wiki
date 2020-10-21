@@ -9,7 +9,7 @@ IV) Drawing maps
 
 Scripts are organized in separate files as follows:
 
-1) Functions: Source files with the functions design for different tasks.
+1) Functions: Source files with the functions designed for different tasks.
 2) Workflow (This script): General pipeline of the analysis.
 3) Additional scripts detailing the exploration of the consensus areas.
 
@@ -22,10 +22,10 @@ This R project is organized in the following system of directories:
       figs/           -> Figures
       R/              -> R Scripts
 
-The content from ./figs and ./output can completely reproduced from ./R.
+The content from ./figs and ./output can completely be reproduced from ./R.
 
 ## VNDM-NDM outputs nomenclature.
-Output files, figures, and Consensus areas in GIS format were saved using the following nomenclature.This nomenclature were designed to trace the VNDM-NDM outputs to their respective analyses, spatial scale, and their approximated geographical location. In order to reproduce the data manipulation below the nomenclature must be strictly followed.
+Output files, figures, and Consensus areas in GIS format were saved using the following nomenclature. This nomenclature was designed to trace the VNDM-NDM outputs to their respective analyses, spatial scale, and their approximated geographical location. In order to reproduce the data manipulation below the nomenclature must be strictly followed.
 
 ## Area name code: 
 It considers the spatial scale of analysis or grid size, the NDM code of the consensus area, relative geographical location, and type of GIS file (i.e grids or points) produced using VNDM-NDM save options. 
@@ -74,7 +74,7 @@ library(raster)
 ```
 ## Producing the .xyd input file for VNDM-NDM
 
-The Bignonieae Database (Dr. Lohmann's unpublished data) has the columns `NAME1`, `XCOOR`, and `YCOOR` for the species name, longitude, and latitude, repectively. All the functions used in this project assumed that the data frame has these columns. As illustration, a sample of the database is used to show how the function `ndm_xyd()` produced the xyd input file of VNDM-NDM using the correct format for species occurrences.
+The Bignonieae Database (Dr. Lohmann's unpublished data) has the columns `NAME1`, `XCOOR`, and `YCOOR` for the species name, longitude, and latitude, respectively. All the functions used in this project assumed that the data frame has these columns. As an illustration, a sample of the database is used to show how the function `ndm_xyd()` produced the xyd input file of VNDM-NDM using the correct format for species occurrences.
 
 The function `ndm_xyd()` produces two files: NDM_DB.xyd, which contains species occurrences in the format .xyd; and the file Spnames_list.txt which contains the list of species and their respective NDM code. The original files of NDM_DB.xyd and Spnames_List.txt can be found in `./data`.
 
@@ -108,7 +108,7 @@ spplist <- ndm_spplist("./data/Spnames_list.txt")
 
 ## Producing the Consensus Areas shapefiles
 
-VNDM-NDM allows the user to save the grids forming the areas of endemism in formats amenable to GIS software. Among them, the grids and occurrence points can be saved as text files. Here the function `ndm_gridtopoly()` was designed to transformed this text files into polygons. This files were saved usin the nomenclature described above. 
+VNDM-NDM allows the user to save the grids forming the areas of endemism in formats amenable to GIS software. Among them, the grids and occurrence points can be saved as text files. Here the function `ndm_gridtopoly()` was designed to transform this text files into polygons. These files were saved using the nomenclature described above. 
 
 ```{r}
 
@@ -147,9 +147,9 @@ pmap(list(file = files3dg,
 ```
 
 
-## Importing the VNDM-NDM text file ouput 
+## Importing the VNDM-NDM text file output 
 
-The output file with the complete information about the endemicity analysis can be imported into R using the function `ndm_dataparsing()`. When this function was developed, I did not find a automatic way to easily extract the range of values of the index of endemicity (IE) for each consensus area. This information was introduced manually in the output of `ndm_dataparsing()`. The resulting dataframe was saved in: `./data/ndm_outputs/CA_Loose40_dataDS.xlsx`
+The output file with the complete information about the endemicity analysis can be imported into R using the function `ndm_dataparsing()`. When this function was developed, I did not find an automatic way to easily extract the range of values of the index of endemicity (IE) for each consensus area. This information was introduced manually in the output of `ndm_dataparsing()`. The resulting data frame was saved in: `./data/ndm_outputs/CA_Loose40_dataDS.xlsx`
 
 ```{r}
 # 2. Consensus areas data frames and NDM data matrices from NDM output file ####
@@ -232,10 +232,11 @@ print(plot1)
 dev.off()
 ```
 
-
 ```{r, eval=TRUE, echo=FALSE, , out.width="80%", fig.align="center"} 
 knitr::include_graphics("../figs/plot1.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot1.png]]
+
 __Plot 1:__ Summary of the results.
 
 ## Visualizing IE scores
@@ -244,7 +245,7 @@ A Dumbell chart makes the comparison of IE scores ranges across consensus areas 
 ```{r}
 # 1.3. Visualizing IE scores ####
 
-## a) Comparison of the IE range values of consensus areas from D ans S analyses.
+## a) Comparison of the IE range values of consensus areas from D and S analyses.
 ## The numbers next to the line are the number of individual areas (left) and
 ## the number of scoring species (right) in the consensus area.
 ## b) Distribution of maximum IE values across consensus areas.
@@ -264,6 +265,8 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, , out.width="90%", fig.align="center"} 
 knitr::include_graphics("../figs/plot2.png")
 ```
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot2.png]]
+
 __Plot 2:__ Dumbell charts of Index of endemicity ranges across consensus areas. __a)__ Comparison of the IE range values of consensus areas from D ans S analyses. The numbers next to the line are the number of individual areas (left) and the number of scoring species (right) in the consensus area. __b)__ Distribution of maximum IE values across consensus areas. __c)__ Distribution of minimum IE values across consensus areas. __d)__ The range of IE values across consensus areas.
 
 ## Across scale comparison between consensus areas
@@ -281,7 +284,7 @@ An example of this table:
 |D1CA5 |D2CA0 |D3CA5 |Nested with lost      |Incomplete   |
 |D1CA5 |D2CA1 |D3CA5 |Overlapped and nested |Incomplete   |
 
-Changing the grid size can create inconsistencies in how the species distribution is represented. Occurrence points might lay closer or nearer of the grid cell sides. This may cause that some species appear and reappear at intermediate spatial scales. This can happen too when the species distribution is poorly sampled. Interactions between poor sampling and fill radii in VNDM can create this inconsistencies. 
+Changing the grid size can create inconsistencies in how the species distribution is represented. Occurrence points might lay closer or nearer to the grid cell sides. This may cause that some species appear and reappear at intermediate spatial scales. This can happen too when the species distribution is poorly sampled. Interactions between poor sampling and fill radii in VNDM can create this inconsistencies. 
 
 ```{r}
 
@@ -297,7 +300,7 @@ ndm_sppout(x = ca_df, analysis = "S")
 
 ## Comparison between equivalent consensus areas
 
-Equivalent consensus areas are those that are located in the same geographical region and have similar species composition across the Default and Strict analyses.  We examined how the species composition and size changed between equivalent consenses areas, as well as the total number of ambiguous species in each analysis. A function to automatically cluster areas by approximate geographical region is under development. Therefore, the equivalent consensus areas among analyses were chosen by visual inspection and saved in: `./data/Compacross_DS.xlsx`. Each row of this data frame contains an individual comparison between a consensus area in the Default analysis and its equivalent area in the Strict analysis. The columns describe the specific Analysis, and the effect on species number and size of the consensus areas. 
+Equivalent consensus areas are those that are located in the same geographical region and have similar species composition across the Default and Strict analyses.  We examined how the species composition and size changed between equivalent consenses areas, as well as the total number of ambiguous species in each analysis. A function to automatically cluster areas by approximate geographical region is under development. Therefore, the equivalent consensus areas among analyses were chosen by visual inspection and saved in: `./data/Compacross_DS.xlsx`. Each row of this data frame contains an individual comparison between a consensus area in the Default analysis and its equivalent area in the Strict analysis. The columns describe the specific Analysis and the effect on species number and size of the consensus areas. 
 
 An example of this table:
 
@@ -390,20 +393,22 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="60%", fig.align="center"} 
 knitr::include_graphics("../figs/plot3_1.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot3_1.png]]
 
 __Plot 3.1:__ Effect of the Default and Strict analysis on the percentage of retained species between equivalent areas, and the kind of effect. 
 
 ```{r, eval=TRUE, echo=FALSE, out.width="60%", fig.align="center"} 
 knitr::include_graphics("../figs/plot3_1.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot3_2.png]]
 
 __Plot 3.2:__ Effect of the Default and Strict analysis on the absolute difference of grid cells between equivalent areas, and the kind of effect. 
 
 ## Analyzing ambiguity between consensus areas in the Default analysis
 
-There is a ambiguity any time two or more consensus areas shared one or more scoring species. For a detailed script to check the ambiguous species in the Default and Strict analysis please refer to `.R/Steps_AmbiguousSpp.R`.
+There is ambiguity any time two or more consensus areas shared one or more scoring species. For a detailed script to check the ambiguous species in the Default and Strict analysis please refer to `.R/Steps_AmbiguousSpp.R`.
 
-Ambiguous species can be identified using the intersection set operator. However, using a Venn Diagram to visualize ambiguity is not the best option because they can be difficult to read if more than 3 consensus areas shared species. The package `UpsetR` allows the visualization of complex Venn Diagrams UpSetR (Gehlenborg, 2019). It depicts at once all the possible cases of ambiguity between consensus areas and gives information about the size of consensus areas, the number of areas per intersection, and the number of shared scoring species (i.e. a ambiguous species.) The information gathered from UpsetR diagrams and the `.R/NEWMAN_AmbiguousSpp.R` script were summarized and saved in: `./data/ndm-outputs/Loose40/Summ_conflictsDS.csv` (See __Table 2__ below).
+Ambiguous species can be identified using the intersection set operator. However, using a Venn Diagram to visualize ambiguity is not the best option because it can be difficult to read if more than 3 consensus areas shared species. The package `UpsetR` allows the visualization of complex Venn Diagrams UpSetR (Gehlenborg, 2019). It depicts at once all the possible cases of ambiguity between consensus areas and gives information about the size of consensus areas, the number of areas per intersection, and the number of shared scoring species (i.e. an ambiguous species.) The information gathered from UpsetR diagrams and the `.R/NEWMAN_AmbiguousSpp.R` script was summarized and saved in: `./data/ndm-outputs/Loose40/Summ_conflictsDS.csv` (See __Table 2__ below).
 
 ```{r}
 # 3. Analyzing ambiguity between consensus areas at the Default search. ####
@@ -434,6 +439,7 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.height="50%", fig.align="center"} 
 knitr::include_graphics("../figs/plot4.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot4.png]]
 
 __Plot 4:__ UpsetR diagram to visualize ambiguity.
 
@@ -442,7 +448,7 @@ __Plot 4:__ UpsetR diagram to visualize ambiguity.
 
 # 3.2. Summarizing ambiguity information ####
 
-# Loading dataframe
+# Loading data frame
 
 (Summ_ambiguity <- read.csv("./data/ndm-outputs/Loose40/Summ_conflictsDS.csv"))
 ```
@@ -471,12 +477,13 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="50%", fig.align="center"} 
 knitr::include_graphics("../figs/plot5.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot5.png]]
 
 __Plot 5:__ Summary of Ambiguity. 
 
 ## Analyzing and elevation of scoring species in the Default analysis
 
-A plot to visualize the elevation profile of the species from consensus areas with ambiguous species is produced here. This plot allows the simultaneous visualization of map of the consensus areas with ambiguity, an elevation boxplot for all their endemic species, and a table showing the range of IE scores for the consensus areas and the ambiguous species. This function wraps different functions to plot each one of these components. The idea behind this kind of figure is to have the opportunity to visually identify preferences in the altitudinal belt of the endemic species and see whether some cases of ambiguity occur between areas occurring preferentially at specific altitudinal belts. The same idea can be extended to traits to look for commonalities among endemic species. A function for this is under development.
+A plot to visualize the elevation profile of the species from consensus areas with ambiguous species is produced here. This plot allows the simultaneous visualization of a map of the consensus areas with ambiguity, an elevation boxplot for all their endemic species, and a table showing the range of IE scores for the consensus areas and the ambiguous species. This function wraps different functions to plot each one of these components. The idea behind this kind of figure is to have the opportunity to visually identify preferences in the altitudinal belt of the endemic species and see whether some cases of ambiguity occur between areas occurring preferentially at specific altitudinal belts. The same idea can be extended to traits to look for commonalities among endemic species. A function for this is under development.
 
 ```{r}
 # 3.3. Exploring conflicts ####
@@ -484,7 +491,7 @@ A plot to visualize the elevation profile of the species from consensus areas wi
 # Loading data
 ## NOTE: The names of species with compound epithets were not parsed correctly 
 ## by the ndm_dataparsing function. I am correcting them here.
-## This corrections were not necessary in the analyses above. 
+## These corrections were not necessary for the analyses above. 
 
 ca_df <- read_excel("./data/ndm-outputs/Loose40/CA_Loose40_dataDS.xlsx")
 ca_df <- ca_df %>% mutate(
@@ -497,7 +504,7 @@ ca_df <- ca_df %>% mutate(
 # Elevation data
 data_elev <- read.csv("./data/Elevation_Bignonieae.csv")
 
-# Additional data relevant to produce exploratory plot
+# Additional data relevant to produce an exploratory plot
 {
   # Shapefile layer names separated by cases of ambiguity
   layer_names <- list(
@@ -588,18 +595,19 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="100%", fig.align="center"} 
 knitr::include_graphics("../figs/plot6.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot6.png]]
 
 __Plot 6:__ Exploring ambiguity and elevation in a group of consensus areas. 
 
-## Comparison of consensus areas against the units of biogeogaphical regionalization schemes
+## Comparison of consensus areas against the units of biogeographical regionalization schemes
 
-Generally, areas of endemism are compared to the biogeographical units of regionalization schemes by visual inspection of maps. The idea here is to do it quantitatively. This was inspired in the mapcurves method implemented in the `sabre` R package to compare categorical maps (Nowosad and Stepinski, 2018). However, our taks here is simpler as it implies to compare an individual consensus area against a biogeographical unit instead of complete regionalizations. The main diference is that mapcurves requires that the spatial objects under comparison have the same extension, a condition difficult to meet here. Therefore, I created the function `ndm_contrast()` to adapt the general logic of the comparison made in mapcurves to individual areas and complete regionalizations with different extents. The idea is to calculate how much of the consensus area is covered by the different biogeographical units in a regionalisation scheme, and conversely how much of the biogeographical unit is covered by the consensus area. When two polygons are compared their different shapes make that the proportion of the area of  intersection between them be different for each one of them. So, considering these proportional areas of intersection can give us an idea of how well the two polygons fit into each other. Nowosad and Stepinski (2018) did this using more sophisticated methods and named these measures as Completeness and Homogeneity. To develop the function `ndm_contrast()` I used those same terms, but for the writing of the manuscript of Patterns of Endemism in Bignonieae I used the terms Uniformity of Consensus Area and Uniformity of the Biogeographical unit to avoid unjustified associations with their method. Therefore, the dataframe will have the columns Completeness and Homogeneity that stand for Uniformity of the Biogeographical unit (Ub in manuscript) and Uniformity of Consensus area (Uc in manuscript), respectively. To represent the spatial congruence (Sc in manuscript) between the Consensus area and the biogeographical unit I took the average of Uc and Ub. 
+Generally, areas of endemism are compared to the biogeographical units of regionalization schemes by visual inspection of maps. The idea here is to do it quantitatively. This was inspired by the mapcurves method implemented in the `sabre` R package to compare categorical maps (Nowosad and Stepinski, 2018). However, our task here is simpler as it implies to compare an individual consensus area against a biogeographical unit instead of complete regionalizations. The main difference is that mapcurves requires that the spatial objects under comparison have the same extension, a condition difficult to meet here. Therefore, I created the function `ndm_contrast()` to adapt the general logic of the comparison made in mapcurves to individual areas and complete regionalizations with different extents. The idea is to calculate how much of the consensus area is covered by the different biogeographical units in a regionalization scheme, and conversely how much of the biogeographical unit is covered by the consensus area. When two polygons are compared their different shapes make that the proportion of the area of intersection between them be different for each one of them. So, considering these proportional areas of intersection can give us an idea of how well the two polygons fit into each other. Nowosad and Stepinski (2018) did this using more sophisticated methods and named these measures as Completeness and Homogeneity. To develop the function `ndm_contrast()` I used those same terms, but for the writing of the manuscript of Patterns of Endemism in Bignonieae I used the terms Uniformity of Consensus Area and Uniformity of the Biogeographical unit to avoid unjustified associations with their method. Therefore, the data frame will have the columns Completeness and Homogeneity that stand for Uniformity of the Biogeographical unit (Ub in manuscript) and Uniformity of Consensus area (Uc in manuscript), respectively. To represent the spatial congruence (Sc in manuscript) between the Consensus area and the biogeographical unit I took the average of Uc and Ub. 
 
 ```{r}
 # 4. Comparing consensus areas against previous biogeographical regionalizations ####
 
-## NOTE: The ndm_contrast() function requires to use a shapefile for the 
-## biogeographical regionalisation, and the shapefile of the consensus area. 
+## NOTE: The ndm_contrast() function requires to use of a shapefile for the 
+## biogeographical regionalization, and the shapefile of the consensus area. 
 
 # 4.1. Calculating the Uniformity of consensus areas and biogeographical units ####
 
@@ -626,7 +634,7 @@ i <- 11 # 1 out of 72
 ```
 
 
-__Table 3.__ Example of the comparison between consensus areas and the units of the Netropical region _sensu_ Morrone (2014)
+__Table 3.__ Example of the comparison between consensus areas and the units of the Neotropical region _sensu_ Morrone (2014)
 
 |Consensus_area |Bioregion                        |Ub      |Uc      |
 |:--------------|:--------------------------------|:-------|:-------|
@@ -655,8 +663,8 @@ __Table 4.__ Example of the comparison between consensus areas and the units of 
 # 4.2. Visualizing Uniformity and Spatial congruence ####
 # 4.2.1. Calculating spatial congruence. ####
 
-# Prepearing dataframes: Morrone
-# Loading the dataframe produced by ndm_contrast()
+# Preparing dataframes: Morrone
+# Loading the data frame produced by ndm_contrast()
 
 MOR_CONTRAST <- read.csv("./data/CONTRAST_MORR.csv", 
                          stringsAsFactors = FALSE) %>%
@@ -673,7 +681,7 @@ MOR_CONTRAST <- read.csv("./data/CONTRAST_MORR.csv",
 
 head(MOR_CONTRAST)
 
-# Prepearing dataframes: Gentry
+# Preparing data frames: Gentry
 GEN_CONTRAST <- read.csv("./data/CONTRAST_GEN.csv", 
                          stringsAsFactors = FALSE) %>%
   mutate(Scale = ifelse(grepl("D1.*", Consensus_area), 1, 
@@ -686,7 +694,7 @@ GEN_CONTRAST <- read.csv("./data/CONTRAST_GEN.csv",
 head(GEN_CONTRAST)
 ```
 
-__Table 5.__ Example of the final dataframe for comparisons between consensus areas and units of the biogeographical regions.
+__Table 5.__ Example of the final data frame for comparisons between consensus areas and units of the biogeographical regions.
 
 |Cons_area |Bioregion              |      Hb|      Hc|     Level| Intersec| Congruence| Inter_by|
 |:---------|:----------------------|-------:|-------:|:---------|--------:|----------:|--------:|
@@ -700,7 +708,7 @@ __Table 5.__ Example of the final dataframe for comparisons between consensus ar
 
 ## Visualization using heatmaps
 
-Using heatmaps for Uniformity facilitate the illustration of how congruent consensus areas and biogeographical units are. The heatmaps below show the uniformity of the Biogeographical region because it is more intuitive and easy to interpret. These heatmaps are divided by spatial scale. Consensus areas are in the y-axis and biogeographical units in the x-axis. The consensus areas are ordered from the bottom to the top in ascending order by the number of biogeographical units they intercepted.
+Using heatmaps for Uniformity facilitate the illustration of how congruent consensus areas and biogeographical units are. The heatmaps below show the uniformity of the Biogeographical region because it is more intuitive and easy to interpret. These heatmaps are divided by spatial scale. Consensus areas are on the y-axis and biogeographical units on the x-axis. The consensus areas are ordered from the bottom to the top in ascending order by the number of biogeographical units they intercepted.
 
 
 ```{r}
@@ -760,6 +768,7 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="100%", fig.align="center"} 
 knitr::include_graphics("../figs/plot7.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot3_2.png]]
 
 __Plot 7:__ Uniformity of the biogeographical units in Gentry phytogeographical regionalization. 
 
@@ -820,7 +829,7 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="80%", fig.align="center"} 
 knitr::include_graphics("../figs/plot8.png")
 ``` 
-
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot8.png]]
 __Plot 8:__ Uniformity of the biogeographical units in Morrone's Subregions. 
 
 ```{r}
@@ -882,6 +891,8 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="100%", fig.align="center"} 
 knitr::include_graphics("../figs/plot9.png")
 ``` 
+
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot9.png]]
 
 __Plot 9:__ Uniformity of the biogeographical units in Morrone's Dominions. 
 
@@ -963,6 +974,7 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="100%", fig.align="center"} 
 knitr::include_graphics("../figs/plot10.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot10.png]]
 
 __Plot 10:__ Uniformity of the biogeographical units in Morrone's Provinces 
 
@@ -975,7 +987,7 @@ A plot of the spatial congruence against the number of comparisons between conse
 {
   # GEN_CONTRAST and MOR_CONTRAST were created in 4.2.1
   
-  # Joining dataframes of Morrone and Gentry
+  # Joining data frames of Morrone and Gentry
   GENMOR <- rbind(GEN_CONTRAST, MOR_CONTRAST) %>%
     group_by(Hierarchy) %>%
     mutate(med = median(Congruence)) 
@@ -1009,6 +1021,7 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="70%", fig.align="center"} 
 knitr::include_graphics("../figs/plot11.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot11.png]]
 
 __Plot 11:__ Spatial congruence between consensus areas and the units of the biogeographical regionalizations of Gentry and Morrone. 
 
@@ -1019,7 +1032,7 @@ __Plot 11:__ Spatial congruence between consensus areas and the units of the bio
 {
   # GEN_CONTRAST and MOR_CONTRAST were created in 4.2.1
   
-  # Joining dataframes of Morrone and Gentry
+  # Joining data frames of Morrone and Gentry
   GENMOR <- rbind(GEN_CONTRAST, MOR_CONTRAST) %>%
     group_by(Hierarchy) %>%
     mutate(med = median(Congruence))
@@ -1051,6 +1064,7 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="50%", fig.align="center"} 
 knitr::include_graphics("../figs/plot12.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot12.png]]
 
 __Plot 12:__ Spatial congruence between consensus areas and the units of the biogeographical regionalizations of Gentry and Morrone (Alternative representation).  
 
@@ -1083,6 +1097,7 @@ dev.off()
 ```{r, eval=TRUE, echo=FALSE, out.width="100%", fig.align="center"} 
 knitr::include_graphics("../figs/plot13.png")
 ``` 
+[[https://github.com/jupanago/RCode_BignonieaeAoE/blob/master/figs/plot13.png]]
 
 __Plot 13:__ Standard map of a Consensus Area.  
 
